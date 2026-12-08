@@ -30,7 +30,7 @@ a{color:inherit}
 ::selection{background:rgba(26,92,0,.18)}
 .eyebrow{font:600 13px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted)}
 .kicker{font:600 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-h1,h2,h3,.serif{font-variant-numeric:lining-nums}
+*,*::before,*::after{font-variant-numeric:lining-nums!important}
 
 /* ---------- Cabecera ---------- */
 header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--line);height:var(--header)}
@@ -213,7 +213,7 @@ header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px s
 <body>
 <header><div class="bar">
   <button id="menuBtn" aria-label="Menú">Menú</button>
-  <a class="brand" href="#"><b>Luis Bretones</b><small>Apuntes · Física</small></a>
+  <a class="brand" href="#"><b>Luis Bretones</b><small>Apuntes Física</small></a>
   <nav class="tabs" id="tabs"></nav>
   <input id="search" type="search" placeholder="Buscar en Física…" autocomplete="off">
 </div></header>
@@ -446,7 +446,7 @@ async function renderDoc(d, q){
 
   const h1 = md.querySelector("h1");
   callouts(md);
-  h1?.insertAdjacentHTML("afterend", `<div class="meta"><span class="path">FÍSICA/${esc(d.key)} · editado ${new Date(d.mtime/1e6).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}</span></div>`);
+  h1?.insertAdjacentHTML("afterend", `<div class="meta"><span class="path">FÍSICA/${esc(d.key)}, editado ${new Date(d.mtime/1e6).toLocaleDateString("es-ES",{day:"numeric",month:"short",year:"numeric"})}</span></div>`);
 
   // enlaces relativos entre apuntes y anclas internas
   const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9\s-]/g,"").trim().replace(/\s+/g,"-");
@@ -507,7 +507,7 @@ document.getElementById("menuBtn").onclick = ()=>{
 };
 window.addEventListener("hashchange", ()=>render(false));
 marked.setOptions({gfm:true});
-if (window.EMBEDDED){ const b = document.querySelector(".brand"); b.href = "/"; b.querySelector("small").textContent = "Study · Física"; }
+if (window.EMBEDDED){ const b = document.querySelector(".brand"); b.href = "/"; b.querySelector("small").textContent = "Study Física"; }
 
 let sig = "";
 async function poll(){

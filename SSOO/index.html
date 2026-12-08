@@ -270,13 +270,13 @@ function home() {
     return `<div class="temablock ${on ? 'on' : ''}">
       <label><input type="checkbox" data-tema="${t.n}" ${on ? 'checked' : ''}>
         <span><span class="tt"><b>Tema ${t.n}.</b> ${esc(t.nombre)}</span>
-        <span class="meta muted small"> · ${n} afirmaciones · vistas ${seen}</span>
+        <span class="meta muted small">, ${n} afirmaciones, vistas ${seen}</span>
         <span class="bar"><i style="width:${Math.round(100 * seen / n)}%"></i></span></span></label></div>`;
   }).join('');
   const opt = (v, l, cur) => `<button class="chip" aria-pressed="${cur === v}" data-${typeof v === 'number' ? 'n' : 'solo'}="${v}">${l}</button>`;
   const total = BANK.reduce((s, t) => s + valid(t), 0);
   app.innerHTML = `
-    <header class="top"><div><h1>Test de teoría · SSOO</h1><p class="sub">Sistemas Operativos · verdadero o falso</p></div>
+    <header class="top"><div><h1>Test de teoría de SSOO</h1><p class="sub">Sistemas Operativos, verdadero o falso</p></div>
       <button class="btn icon-btn" data-action="theme" title="Cambiar tema" aria-label="Cambiar tema">◐</button></header>
     <div class="card"><h2>Temas</h2><div class="temas">${temas}</div></div>
     <div class="modes">
@@ -318,7 +318,7 @@ function practiceQ() {
       <div class="vf"><button class="btn ${cls(1)}" data-v="1" ${a ? 'disabled' : ''}>Verdadero</button><button class="btn ${cls(0)}" data-v="0" ${a ? 'disabled' : ''}>Falso</button></div>
       ${a ? `<div class="feedback ${a.ok ? 'ok' : 'bad'}">${a.ok ? 'Correcto' : 'Incorrecto'}: es ${q[2] ? 'VERDADERA' : 'FALSA'}.</div><div class="why">${q[3]}</div>
         <div class="controls"><span class="spacer"></span><button class="btn primary" data-action="next">${S.k + 1 < S.items.length ? 'Siguiente' : 'Ver resultado'}</button></div>` : ''}
-      <p class="kbd"><kbd>V</kbd> verdadero · <kbd>F</kbd> falso · <kbd>Enter</kbd> siguiente</p>
+      <p class="kbd"><kbd>V</kbd> verdadero, <kbd>F</kbd> falso, <kbd>Enter</kbd> siguiente</p>
     </div>`;
 }
 
@@ -390,7 +390,7 @@ function examQ() {
       <div class="controls"><button class="btn" data-action="prev" ${S.k ? '' : 'disabled'}>Anterior</button>
         <button class="btn ghost" data-action="blank" ${a === 0 || a === 1 ? '' : 'disabled'}>Dejar en blanco</button><span class="spacer"></span>
         <button class="btn primary" data-action="enext">${S.k + 1 < S.items.length ? 'Siguiente' : 'Ir a la primera'}</button></div>
-      <p class="kbd"><kbd>V</kbd> verdadero · <kbd>F</kbd> falso · <kbd>←</kbd> <kbd>→</kbd> moverse</p>
+      <p class="kbd"><kbd>V</kbd> verdadero, <kbd>F</kbd> falso, <kbd>←</kbd> <kbd>→</kbd> moverse</p>
     </div>
     <div class="card"><details class="navwrap" open><summary>Preguntas</summary><div class="navgrid">${nav}</div></details>
       <div class="legend"><span class="l-ans">Respondida</span><span>Sin responder</span></div></div>`;
@@ -414,7 +414,7 @@ function examFinish(timeUp) {
   app.innerHTML = `
     ${timeUp ? '<div class="banner">Se ha agotado el tiempo y el examen se ha entregado automáticamente.</div>' : ''}
     <div class="card"><h2>Resultado del examen</h2>
-      <div class="score"><span class="nota">${fmt(Math.max(0, A - F) / N * 10)}<small> / 10</small></span><span class="muted">con penalización · ${A} aciertos de ${N} · tiempo ${mmss(S.finished - S.start)}</span></div>
+      <div class="score"><span class="nota">${fmt(Math.max(0, A - F) / N * 10)}<small> / 10</small></span><span class="muted">con penalización, ${A} aciertos de ${N}, tiempo ${mmss(S.finished - S.start)}</span></div>
       <div class="kpis"><div class="kpi ok"><b>${A}</b><span>Aciertos</span></div><div class="kpi bad"><b>${F}</b><span>Fallos</span></div>
         <div class="kpi"><b>${B}</b><span>En blanco</span></div><div class="kpi"><b>${fmt(A / N * 10)}</b><span>Nota sin penalización</span></div></div>
       <p class="formula">Con penalización, cada fallo resta un acierto: (${A} − ${F}) / ${N} × 10. Las preguntas en blanco no suman ni restan.</p>

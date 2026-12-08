@@ -337,7 +337,7 @@
 
 <header>
   <div>
-    <h1>PGPI — Test<span class="sub">Planificación y Gestión de Proyectos Informáticos · UAL</span></h1>
+    <h1>PGPI — Test<span class="sub">Planificación y Gestión de Proyectos Informáticos, UAL</span></h1>
   </div>
   <div class="score-bar">
     <span>Correctas: <b id="global-correct">0</b></span>
@@ -360,13 +360,13 @@
 
 const TOPICS = [
   { id: 'all', label: 'Todo' },
-  { id: 't1', label: 'T1-2-3 · Conceptos básicos y Ágil' },
-  { id: 't4', label: 'T4-5 · Requisitos y Viabilidad' },
-  { id: 't6', label: 'T6 · Normativa Legal' },
-  { id: 't7', label: 'T7-9 · Estimación' },
-  { id: 't10', label: 'T10 · PERT / Gantt' },
-  { id: 't11', label: 'T11-12 · Riesgos' },
-  { id: 't13', label: 'T13 · Calidad (SQA/RTF)' },
+  { id: 't1', label: 'T1-2-3 Conceptos básicos y Ágil' },
+  { id: 't4', label: 'T4-5 Requisitos y Viabilidad' },
+  { id: 't6', label: 'T6 Normativa Legal' },
+  { id: 't7', label: 'T7-9 Estimación' },
+  { id: 't10', label: 'T10 PERT / Gantt' },
+  { id: 't11', label: 'T11-12 Riesgos' },
+  { id: 't13', label: 'T13 Calidad (SQA/RTF)' },
 ];
 
 const Q = [
@@ -1669,7 +1669,7 @@ function renderSection() {
   let html = `
     <div class="section-header">
       <h2>${TOPICS.find(t => t.id === currentTopic).label}</h2>
-      <p>${stats.answered} respondidas de ${stats.total} · ${stats.correct} correctas · ${stats.wrong} incorrectas</p>
+      <p>${stats.answered} respondidas de ${stats.total}, ${stats.correct} correctas, ${stats.wrong} incorrectas</p>
     </div>
     <div class="progress-wrap">
       <div class="progress-track"><div class="progress-fill" style="width:${stats.total ? (stats.answered/stats.total*100) : 0}%"></div></div>
@@ -1698,7 +1698,7 @@ function renderQuestion(q, num) {
   const cardClass = ans ? (ans.correct ? 'answered-correct' : 'answered-wrong') : '';
   const years = q.years.join(', ');
   const repeatBadge = isRepeat(q)
-    ? `<span class="badge repeat">Repetida · ${q.years.length} exámenes</span>`
+    ? `<span class="badge repeat">Repetida en ${q.years.length} exámenes</span>`
     : `<span class="badge unique">Única</span>`;
 
   let optsHtml = q.opts.map((opt, idx) => {
@@ -1773,7 +1773,7 @@ function renderHeader() {
   const stats = calcStats(qs);
   const hdr = document.querySelector('.section-header p');
   if (hdr) {
-    hdr.textContent = `${stats.answered} respondidas de ${stats.total} · ${stats.correct} correctas · ${stats.wrong} incorrectas`;
+    hdr.textContent = `${stats.answered} respondidas de ${stats.total}, ${stats.correct} correctas, ${stats.wrong} incorrectas`;
   }
   const fill = document.querySelector('.progress-fill');
   if (fill) fill.style.width = (stats.total ? (stats.answered/stats.total*100) : 0) + '%';

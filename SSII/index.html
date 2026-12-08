@@ -466,7 +466,7 @@ function renderHome() {
   if (session) {
     const answered = session.answers.filter(a => a !== null && a !== undefined).length;
     const what = session.mode === 'exam'
-      ? `${SSII.EXAM_KINDS[session.kind].label} en curso: ${answered}/${session.items.length} respondidas` + (session.deadline ? ` · quedan ${mmss(session.deadline - Date.now())}` : '')
+      ? `${SSII.EXAM_KINDS[session.kind].label} en curso: ${answered}/${session.items.length} respondidas` + (session.deadline ? `, quedan ${mmss(session.deadline - Date.now())}` : '')
       : `Práctica sin terminar: ${session.cur + (session.answers[session.cur] != null ? 1 : 0)}/${session.items.length}`;
     banner = `<div class="banner"><span>${what}</span><span class="spacer"></span>
       <button class="btn primary" data-action="resume">Reanudar</button>
@@ -476,13 +476,13 @@ function renderHome() {
     const ts = temaStats(t);
     return `<label class="tema ${sel.has(t) ? 'on' : ''}">
       <input type="checkbox" data-tema="${t}" ${sel.has(t) ? 'checked' : ''}>
-      <span><span class="tt">Tema ${t} · ${esc(BANK[t].nombre)}</span><br>
-      <span class="meta">${ts.n} preguntas · vistas ${ts.seen} (${pct(ts.seen, ts.n)} %)${ts.pending ? ` · ${ts.pending} falladas pendientes` : ''}</span>
+      <span><span class="tt">Tema ${t} ${esc(BANK[t].nombre)}</span><br>
+      <span class="meta">${ts.n} preguntas, vistas ${ts.seen} (${pct(ts.seen, ts.n)} %)${ts.pending ? `, ${ts.pending} falladas pendientes` : ''}</span>
       <span class="bar"><i style="width:${pct(ts.seen, ts.n)}%"></i></span></span></label>`;
   }).join('');
   const chip = (group, val, label) => `<button class="chip" data-action="pref" data-k="${group}" data-v="${val}" aria-pressed="${String(prefs[group]) === String(val)}">${label}</button>`;
   app.innerHTML = `
-  <header class="top"><div><h1>Test de teoría · SSII</h1><p class="sub">Sistemas Inteligentes · ${total} preguntas de 5 opciones</p></div>${themeToggleHTML()}</header>
+  <header class="top"><div><h1>Test de teoría de SSII</h1><p class="sub">Sistemas Inteligentes, ${total} preguntas de 5 opciones</p></div>${themeToggleHTML()}</header>
   ${banner}
   <section class="card">
     <h2>1. Temas</h2>
@@ -502,7 +502,7 @@ function renderHome() {
       <div class="field"><span class="lbl">Filtro</span><div class="row">${chip('filter', 'all', 'Todas')}${chip('filter', 'unseen', 'No vistas')}${chip('filter', 'failed', 'Falladas (último intento)')}</div></div>
       <div class="field"><span class="lbl">Orden</span><div class="row">${chip('order', 'random', 'Aleatorio')}${chip('order', 'tema', 'Por tema')}</div></div>
       <div class="actions">
-        <button class="btn primary big" data-action="startPractice" ${nPrac ? '' : 'disabled'}>Empezar práctica · ${nPrac} pregunta${nPrac === 1 ? '' : 's'}</button>
+        <button class="btn primary big" data-action="startPractice" ${nPrac ? '' : 'disabled'}>Empezar práctica: ${nPrac} pregunta${nPrac === 1 ? '' : 's'}</button>
         ${!prefs.temas.length ? '<span class="small muted">Elige al menos un tema.</span>' : (!nPrac ? '<span class="small muted">No hay preguntas con ese filtro en los temas elegidos.</span>' : '')}
       </div>
     </section>
@@ -511,9 +511,9 @@ function renderHome() {
       <p class="muted small">50 preguntas al azar, equilibradas por tema y apartado. <b>Cada fallo resta un acierto</b>; en blanco no puntúa. Puedes saltar preguntas y volver atrás.</p>
       <div class="field"><span class="lbl">Tiempo</span><div class="row">${MINUTES.map(m => chip('minutes', m, m ? m + ' min' : 'Sin límite')).join('')}</div></div>
       <div class="actions">
-        <button class="btn primary big" data-action="startExam" data-kind="parcial">Primer parcial · Temas 1–4</button>
-        <button class="btn primary big" data-action="startExam" data-kind="parcial2">Segundo parcial · Temas 5–7</button>
-        <button class="btn primary big" data-action="startExam" data-kind="final">Examen final · Temas 1–7</button>
+        <button class="btn primary big" data-action="startExam" data-kind="parcial">Primer parcial: temas 1–4</button>
+        <button class="btn primary big" data-action="startExam" data-kind="parcial2">Segundo parcial: temas 5–7</button>
+        <button class="btn primary big" data-action="startExam" data-kind="final">Examen final: temas 1–7</button>
       </div>
     </section>
   </div>
@@ -549,7 +549,7 @@ function renderPractice() {
   if (answered) {
     const okPos = it.p.indexOf(0);
     after = `<div class="feedback ${ans === 0 ? 'ok' : 'bad'}">${ans === 0 ? 'Correcto.' : `Incorrecto. La respuesta correcta es la ${LET[okPos]}.`}</div>
-      <p class="source">Apartado: ${esc(sec[0])} · Fuente: ${esc(sec[1])}</p>`;
+      <p class="source">Apartado: ${esc(sec[0])}. Fuente: ${esc(sec[1])}</p>`;
   }
   const last = k === N - 1;
   app.innerHTML = `
@@ -560,13 +560,13 @@ function renderPractice() {
     <div class="progress"><i style="width:${pct(k + (answered ? 1 : 0), N)}%"></i></div>
   </div>
   <section class="card">
-    <div class="qmeta"><span>Tema ${it.t} · ${esc(BANK[it.t].nombre)}</span></div>
+    <div class="qmeta"><span>Tema ${it.t} ${esc(BANK[it.t].nombre)}</span></div>
     <div class="qtext">${q.q}</div>
     <div class="opts">${opts}</div>
     ${after}
     <div class="controls"><span class="spacer"></span>
       <button class="btn primary big" data-action="next" ${answered ? '' : 'disabled'} title="${answered ? '' : 'Responde la pregunta para continuar'}">${last ? 'Ver resultados' : 'Siguiente →'}</button></div>
-    <p class="kbd">Teclado: <kbd>A</kbd>–<kbd>E</kbd> o <kbd>1</kbd>–<kbd>5</kbd> para responder · <kbd>Intro</kbd> para seguir.</p>
+    <p class="kbd">Teclado: <kbd>A</kbd>–<kbd>E</kbd> o <kbd>1</kbd>–<kbd>5</kbd> para responder, <kbd>Intro</kbd> para seguir.</p>
   </section>`;
   if (answered) { const b = app.querySelector('[data-action="next"]'); if (b) b.focus({ preventScroll: true }); }
 }
@@ -574,7 +574,7 @@ function renderPractice() {
 function solvedOpt(q, orig, pos, ans) {
   const ok = orig === 0, mine = orig === ans;
   const cls = ok ? 'ok' : (mine ? 'bad' : 'dim');
-  const tag = ok ? (mine ? '✓ Correcta · tu respuesta' : '✓ Correcta') : (mine ? '✗ Incorrecta · tu respuesta' : 'Incorrecta');
+  const tag = ok ? (mine ? '✓ Correcta, tu respuesta' : '✓ Correcta') : (mine ? '✗ Incorrecta, tu respuesta' : 'Incorrecta');
   return `<div class="opt ${cls}"><span class="let">${LET[pos]}</span><div class="body"><div class="otext">${q.o[orig]}</div>
     <div class="why"><span class="tag">${tag}</span>${q.e[orig]}</div></div></div>`;
 }
@@ -601,7 +601,7 @@ function renderPracticeEnd() {
     return `<tr><td>Tema ${t}</td><td>${r.n}</td><td>${r.A}</td><td>${r.F}</td><td>${pct(r.A, r.n)} %</td></tr>`;
   }).join('');
   app.innerHTML = `
-  <header class="top"><div><h1>Práctica terminada</h1><p class="sub">${sc.N} preguntas · ${mmss((s.finishedAt || Date.now()) - s.startedAt)}</p></div>${themeToggleHTML()}</header>
+  <header class="top"><div><h1>Práctica terminada</h1><p class="sub">${sc.N} preguntas, ${mmss((s.finishedAt || Date.now()) - s.startedAt)}</p></div>${themeToggleHTML()}</header>
   <section class="card">
     <div class="score"><span class="nota">${pct(sc.A, sc.N)} %<small> de aciertos</small></span></div>
     <div class="kpis">
@@ -660,7 +660,7 @@ function renderExam() {
       ${last ? `<button class="btn primary" data-action="submit">Revisar y entregar</button>`
              : `<button class="btn ${answered ? 'primary' : ''}" data-action="skip">${answered ? 'Siguiente →' : 'Saltar →'}</button>`}
     </div>
-    <p class="kbd">Teclado: <kbd>A</kbd>–<kbd>E</kbd> o <kbd>1</kbd>–<kbd>5</kbd> marcar · <kbd>←</kbd> anterior · <kbd>→</kbd> saltar/siguiente · <kbd>Supr</kbd> borrar.</p>
+    <p class="kbd">Teclado: <kbd>A</kbd>–<kbd>E</kbd> o <kbd>1</kbd>–<kbd>5</kbd> marcar, <kbd>←</kbd> anterior, <kbd>→</kbd> saltar/siguiente, <kbd>Supr</kbd> borrar.</p>
   </section>
   <section class="card">
     <details class="navwrap" ${(navOpen === null ? window.innerWidth > 680 : navOpen) ? 'open' : ''}><summary>Mapa de preguntas</summary><div class="navgrid">${grid}</div>
@@ -720,7 +720,7 @@ function renderExamEnd() {
   }).join('');
   const fchip = (v, label, n) => `<button class="chip" data-action="rfilter" data-v="${v}" aria-pressed="${reviewFilter === v}">${label} (${n})</button>`;
   app.innerHTML = `
-  <header class="top"><div><h1>${SSII.EXAM_KINDS[s.kind].label}: resultado</h1><p class="sub">${s.timeUp ? 'Tiempo agotado · ' : ''}Tiempo empleado ${mmss(used)}</p></div>${themeToggleHTML()}</header>
+  <header class="top"><div><h1>${SSII.EXAM_KINDS[s.kind].label}: resultado</h1><p class="sub">${s.timeUp ? 'Tiempo agotado. ' : ''}Tiempo empleado ${mmss(used)}</p></div>${themeToggleHTML()}</header>
   <section class="card">
     <div class="score"><span class="nota">${fmt(sc.nota)}<small> / 10</small></span>
       <span class="formula">(aciertos − fallos) / ${sc.N} × 10 = (${sc.A} − ${sc.F}) / ${sc.N} × 10${sc.net < 0 ? ' → 0' : ''}</span></div>
@@ -749,7 +749,7 @@ function reviewItem(it, ans, k) {
   const q = Q(it);
   const sec = BANK[it.t].secs[q.s] || ['', ''];
   const status = ans === 0 ? '<span class="pill ok">Acertada</span>' : ans == null ? '<span class="pill">En blanco</span>' : '<span class="pill bad">Fallada</span>';
-  return `<div class="rv" id="rv-${k}"><div class="qmeta"><span><b>${k + 1}.</b> Tema ${it.t} · ${esc(sec[0])}</span>${status}</div>
+  return `<div class="rv" id="rv-${k}"><div class="qmeta"><span><b>${k + 1}.</b> Tema ${it.t} ${esc(sec[0])}</span>${status}</div>
     <div class="qtext">${q.q}</div><div class="opts">${it.p.map((orig, pos) => solvedOpt(q, orig, pos, ans)).join('')}</div>
     <p class="source">Fuente: ${esc(sec[1])}</p></div>`;
 }
