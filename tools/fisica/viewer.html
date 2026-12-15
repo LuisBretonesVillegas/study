@@ -241,6 +241,7 @@ function place(path){
   if (path.startsWith("Prácticas/")) return {area:"practicas", sub:"Sesiones", order:+((name.match(/\d+/)||[9])[0])};
   if (/^Fórmulas/.test(name)) return {area:"formulas", sub:"Para resolver", order:0};
   if (/^Chuletario/.test(name)) return {area:"formulas", sub:"Para resolver", order:1};
+  if (/^Plan mínimo/.test(name)) return {area:"examen", sub:"Qué estudiar", order:-1};
   if (/^Guía/.test(name)) return {area:"examen", sub:"Qué estudiar", order:0};
   if (/^Temario/.test(name)) return {area:"examen", sub:"Qué estudiar", order:1};
   return {area:"examen", sub:"Otros", order:9};
@@ -358,6 +359,7 @@ async function render(keepScroll){
 function renderHome(){
   const find = re => docs.find(d=>re.test(nfc(d.key)));
   const steps = [
+    [find(/Plan mínimo/), "Los seis tipos de ejercicio que caen casi siempre, para asegurar el aprobado con unos 4 puntos."],
     [find(/Guía para estudiar/), "Cómo estudiar la asignatura tema a tema, en orden."],
     [find(/Temario filtrado/), "Qué entra, cuánto vale cada tema y qué se puede dejar fuera."],
     [find(/Fórmulas por tipo/), "Para cada tipo de ejercicio, solo las fórmulas que hacen falta y qué significa cada letra."],
@@ -373,7 +375,7 @@ function renderHome(){
       <h1>Apuntes de Física</h1>
       <p class="sub">Teoría, fórmulas por tipo de ejercicio y relaciones resueltas</p>
       <p>${window.EMBEDDED ? `Mis apuntes para el examen final de Física: resúmenes por tema, qué fórmula usar en cada ejercicio y las relaciones resueltas paso a paso. Actualizado el ${new Date(window.EMBEDDED.built).toLocaleDateString("es-ES",{day:"numeric",month:"long",year:"numeric"})}.` : "Lo que escribo en Obsidian, organizado por secciones. Se actualiza solo cada vez que guardo una nota."}</p>
-      <div class="btns">${[[find(/Temario filtrado/),"Temario filtrado"], [find(/Fórmulas por tipo/),"Fórmulas por tipo de ejercicio"]].filter(b=>b[0]).map(([d,label],i)=>`<a class="btn ${i?"ghost":"solid"}" href="#/${d.key}">${label} →</a>`).join("")}</div>
+      <div class="btns">${[[find(/Plan mínimo/),"Plan mínimo para aprobar"], [find(/Fórmulas por tipo/),"Fórmulas por tipo de ejercicio"]].filter(b=>b[0]).map(([d,label],i)=>`<a class="btn ${i?"ghost":"solid"}" href="#/${d.key}">${label} →</a>`).join("")}</div>
     </div>
     <div class="block"><div class="eyebrow">Inicio // Por dónde empezar</div>
       <div class="steps">${steps.map(([d,why])=>`<a href="#/${d.key}"><div><b>${esc(d.title)}</b><small>${why}</small></div><span class="go">Leer →</span></a>`).join("")}</div>
