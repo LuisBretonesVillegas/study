@@ -359,7 +359,7 @@ async function render(keepScroll){
 function renderHome(){
   const find = re => docs.find(d=>re.test(nfc(d.key)));
   const steps = [
-    [find(/Plan mínimo/), "Los seis tipos de ejercicio que caen casi siempre, para asegurar el aprobado con unos 4 puntos."],
+    [find(/Plan mínimo/), "Un bloque por cada ejercicio del examen, para asegurar el aprobado con unos 4 puntos."],
     [find(/Guía para estudiar/), "Cómo estudiar la asignatura tema a tema, en orden."],
     [find(/Temario filtrado/), "Qué entra, cuánto vale cada tema y qué se puede dejar fuera."],
     [find(/Fórmulas por tipo/), "Para cada tipo de ejercicio, solo las fórmulas que hacen falta y qué significa cada letra."],
