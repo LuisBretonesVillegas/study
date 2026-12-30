@@ -1,0 +1,11 @@
+[Unit]
+Description=Traer los cambios de study desde GitHub
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=study
+Group=study
+WorkingDirectory=/opt/study
+ExecStart=/usr/bin/git pull --ff-only --quiet

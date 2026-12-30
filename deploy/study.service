@@ -1,0 +1,18 @@
+[Unit]
+Description=study.luisbretones.dev (apuntes y tests)
+After=network.target
+
+[Service]
+User=study
+Group=study
+WorkingDirectory=/opt/study
+ExecStart=/usr/bin/python3 /opt/study/deploy/serve.py 8001
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
