@@ -1,7 +1,9 @@
 # Study con acceso protegido, como el planificador
 
-La web corre en el LXC del planificador (`127.0.0.1:8001`). El túnel de Cloudflare la publica y
-**Cloudflare Access** pide un código por correo antes de dejar pasar. Se actualiza sola desde GitHub cada 10 minutos.
+> **Pendiente.** De momento study sigue público en GitHub Pages. Esta es la guía para la migración.
+
+Cuando se migre, la web correrá en el LXC del planificador (`127.0.0.1:8001`). El túnel de Cloudflare la publicará y
+**Cloudflare Access** pedirá un código por correo antes de dejar pasar. Se actualizará sola desde GitHub cada 10 minutos.
 
 El orden importa: Access se crea **antes** de publicar el túnel.
 

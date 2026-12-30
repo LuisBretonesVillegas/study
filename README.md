@@ -1,6 +1,6 @@
 # study.luisbretones.dev
 
-Practice tests for my Computer Engineering degree, as plain static HTML. Private: it runs on my own server behind Cloudflare Access (see `deploy/README.md`).
+Practice tests for my Computer Engineering degree, served as plain static HTML with GitHub Pages. Moving it to my own server behind Cloudflare Access is planned (see `deploy/README.md`).
 
 Each page lives in its own folder as a self-contained `index.html`.
 
